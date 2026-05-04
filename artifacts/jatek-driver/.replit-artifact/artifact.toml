@@ -1,0 +1,26 @@
+kind = "mobile"
+previewPath = "/jatek-driver/"
+title = "Jatek Driver"
+version = "1.0.0"
+id = "artifacts/jatek-driver"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+name = "expo"
+paths = [ "/jatek-driver/" ]
+localPort = 21669
+
+[services.development]
+run = "bash -c 'cd /home/runner/workspace/temp-driver/artifacts/jatek-driver && EXPO_PACKAGER_PROXY_URL=https://$REPLIT_EXPO_DEV_DOMAIN EXPO_PUBLIC_DOMAIN=$REPLIT_DEV_DOMAIN EXPO_PUBLIC_REPL_ID=$REPL_ID REACT_NATIVE_PACKAGER_HOSTNAME=$REPLIT_DEV_DOMAIN exec ./node_modules/.bin/expo start --port 21669'"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jatek-driver", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/jatek-driver", "run", "serve" ]
+
+[services.env]
+PORT = "21669"
+BASE_PATH = "/jatek-driver/"

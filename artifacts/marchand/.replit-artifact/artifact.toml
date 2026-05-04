@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/marchand/"
+title = "Marchand"
+version = "1.0.0"
+id = "artifacts/marchand"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/marchand/" ]
+localPort = 20471
+
+[services.development]
+run = "node /home/runner/workspace/artifacts/marchand/start.mjs"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/marchand", "run", "build" ]
+publicDir = "artifacts/marchand/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20471"
+BASE_PATH = "/marchand/"
