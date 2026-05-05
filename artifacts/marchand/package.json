@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node /home/runner/workspace/artifacts/marchand/start.mjs",
-    "build": "echo 'No build step for Expo app'",
-    "serve": "echo 'No serve step for Expo app'"
+    "build": "node scripts/build.js",
+    "serve": "node server/serve.js"
   }
 }
